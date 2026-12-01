@@ -825,3 +825,4 @@ void main() {
 
   window.setupFaultyTerminal = initFaultyTerminal;
 })();
+

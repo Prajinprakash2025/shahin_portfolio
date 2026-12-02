@@ -1,0 +1,272 @@
+#navbar,
+#hero-3d {
+  --terrarium-cream: #f5ebdc;
+  --terrarium-amber: #f59e0b;
+  --terrarium-ink: #100d0d;
+  color: var(--terrarium-cream);
+}
+
+#navbar {
+  background: rgba(16, 13, 13, 0.97);
+  border-bottom: 1px solid rgba(234, 177, 114, 0.18);
+  box-shadow: none;
+}
+
+#navbar nav {
+  gap: clamp(0.75rem, 1.5vw, 1.5rem);
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+#navbar a:hover,
+#navbar [data-lucide],
+#navbar svg {
+  color: var(--terrarium-amber);
+}
+
+#navbar a[href="#hero"] > div:first-child {
+  border: 1px solid rgba(234, 177, 114, 0.25);
+  background: #302017;
+  color: var(--terrarium-cream);
+  box-shadow: none;
+}
+
+#navbar a[href^="https://wa.me"] {
+  background: var(--terrarium-amber);
+  color: var(--terrarium-ink);
+  box-shadow: none;
+}
+
+#navbar a[href^="https://wa.me"] svg {
+  color: inherit;
+}
+
+#hero-3d {
+  background: var(--terrarium-ink);
+}
+
+.terrarium-stage {
+  position: sticky;
+  top: 0;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 34fr) minmax(0, 66fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: center;
+  height: 100vh;
+  height: 100dvh;
+  padding: 5.9rem clamp(1.5rem, 4vw, 5rem) 2.5rem;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 92% 84%, rgba(18, 72, 82, 0.36), transparent 38%),
+    radial-gradient(ellipse at 72% 43%, #55301b 0%, #241815 41%, var(--terrarium-ink) 76%);
+}
+
+.terrarium-stage::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, var(--terrarium-ink) 2%, transparent 60%),
+    url('hero-3d-bg.jpg') center / cover;
+  filter: grayscale(1);
+  mix-blend-mode: soft-light;
+  opacity: 0.24;
+  content: '';
+  pointer-events: none;
+}
+
+.terrarium-intro {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  padding-block: 2rem;
+}
+
+.terrarium-kicker {
+  color: #efb574;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.23em;
+  text-transform: uppercase;
+}
+
+.terrarium-kicker span {
+  margin-inline: 0.25em;
+}
+
+.terrarium-intro h2 {
+  margin-block: 0.9rem 0;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(3.5rem, 6.35vw, 8rem);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+
+.terrarium-byline {
+  max-width: 28ch;
+  margin-top: 1.25rem;
+  color: #d9cbc2;
+  font-size: clamp(0.9rem, 1.2vw, 1.125rem);
+  line-height: 1.65;
+}
+
+.terrarium-work-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 1.65rem;
+  padding: 0.82rem 1.35rem;
+  border-radius: 999px;
+  background: var(--terrarium-amber);
+  color: var(--terrarium-ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  transition: background-color 180ms ease;
+}
+
+.terrarium-work-link:hover {
+  background: #ffb944;
+}
+
+.terrarium-work-link:focus-visible {
+  outline: 2px solid var(--terrarium-cream);
+  outline-offset: 4px;
+}
+
+.terrarium-visual,
+#terrariumHeroContainer {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.terrarium-visual {
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent),
+    linear-gradient(transparent, #000 5%, #000 96%, transparent);
+  mask-composite: intersect;
+}
+
+.terrarium-scroll {
+  position: absolute;
+  bottom: 1.6rem;
+  left: clamp(1.5rem, 4vw, 5rem);
+  color: #c9b8aa;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+}
+
+.terrarium-scroll span {
+  margin-left: 0.3em;
+  color: var(--terrarium-amber);
+}
+
+@media (min-aspect-ratio: 16/9) and (max-height: 760px) {
+  .terrarium-intro h2 {
+    font-size: clamp(3.25rem, 6vw, 6rem);
+  }
+}
+
+@media (max-width: 767px) {
+  .terrarium-stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    padding: 5.75rem 1.25rem 1.2rem;
+    text-align: center;
+    background: radial-gradient(ellipse at 91% 88%, rgba(18, 72, 82, 0.28), transparent 43%),
+      radial-gradient(ellipse at 54% 57%, #51301e 0%, #241815 45%, var(--terrarium-ink) 82%);
+  }
+
+  .terrarium-intro {
+    padding: 0;
+  }
+
+  .terrarium-visual {
+    align-self: start;
+    width: calc(100% + 2.5rem);
+    height: min(100%, 23rem);
+    margin-top: 0.5rem;
+    margin-inline: -1.25rem;
+  }
+
+  .terrarium-intro h2 {
+    margin-top: 0.45rem;
+    font-size: clamp(2.4rem, 9vw, 3.6rem);
+    line-height: 0.95;
+  }
+
+  .terrarium-intro h2 br {
+    display: none;
+  }
+
+  .terrarium-byline {
+    max-width: none;
+    margin: 0.6rem auto 0;
+    font-size: 0.875rem;
+  }
+
+  .terrarium-work-link {
+    margin-top: 0.75rem;
+    padding-block: 0.65rem;
+  }
+
+  .terrarium-scroll {
+    display: none;
+  }
+}
+
+/* Keep these effects on the hero so reloading never blocks the rest of the page. */
+@media (prefers-reduced-motion: no-preference) {
+  .terrarium-stage::after {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(112deg, transparent 25%, rgba(244, 172, 95, 0.19) 50%, transparent 72%);
+    mix-blend-mode: screen;
+    content: '';
+    animation: terrarium-light-sweep 1.15s ease-out both;
+  }
+
+  .terrarium-intro > * {
+    animation: terrarium-copy-in 690ms cubic-bezier(0.2, 0.73, 0.32, 1) backwards;
+    animation-delay: var(--terrarium-copy-delay, 80ms);
+  }
+
+  .terrarium-intro h2 { --terrarium-copy-delay: 160ms; }
+  .terrarium-byline { --terrarium-copy-delay: 245ms; }
+  .terrarium-work-link { --terrarium-copy-delay: 325ms; }
+  .terrarium-intro:focus-within > * { animation: none; }
+
+  .terrarium-work-link span {
+    transition: transform 200ms ease-out;
+  }
+
+  .terrarium-work-link:is(:hover, :focus-visible) span {
+    transform: translate(3px, -3px);
+  }
+
+  #terrariumHeroContainer.terrarium-scene-ready {
+    animation: terrarium-scene-in 920ms cubic-bezier(0.19, 0.78, 0.28, 1);
+  }
+
+  @keyframes terrarium-light-sweep {
+    0% { opacity: 0; transform: translateX(-74%); }
+    30% { opacity: 0.85; }
+    100% { opacity: 0; transform: translateX(70%); }
+  }
+
+  @keyframes terrarium-copy-in {
+    from { opacity: 0; transform: translateY(0.85rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes terrarium-scene-in {
+    from { opacity: 0.08; transform: scale(1.025); }
+    to { opacity: 1; transform: scale(1); }
+  }
+}

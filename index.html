@@ -9,7 +9,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -264,6 +264,7 @@
       display: none !important;
     }
   </style>
+  <link rel="stylesheet" href="terrarium-hero.css" />
 </head>
 <body class="bg-brand-darker text-gray-200 font-sans selection:bg-brand-gold selection:text-black min-h-screen relative overflow-x-hidden film-grain">
 
@@ -373,22 +374,20 @@
   </header>
 
   <!-- HERO SECTION -->
-  <!-- MAIN 3D HERO SECTION -->
-  <section id="hero-3d" class="relative w-full h-[380vh] md:h-[450vh] bg-brand-darker">
-    <div class="sticky top-0 w-full h-screen h-[100dvh] overflow-hidden">
-      <!-- Atmospheric Misty Highland Forest Backdrop -->
-      <img src="hero-3d-bg.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-center scale-105 opacity-90 pointer-events-none select-none z-0">
-      <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_52%,rgba(245,158,11,0.08)_0%,rgba(9,9,11,0.35)_55%,rgba(9,9,11,0.88)_100%)] pointer-events-none z-0"></div>
-      <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-brand-darker via-brand-darker/60 to-transparent pointer-events-none z-0"></div>
-
-      <!-- 3D Miniature Terrarium Canvas (Transparent Background) -->
-      <div id="terrariumHeroContainer" class="absolute inset-0 w-full h-full z-10 overflow-hidden touch-pan-y"></div>
-
-      <!-- Minimal Scroll Indicator -->
-      <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 pointer-events-none flex flex-col items-center gap-1.5 text-white/65">
-        <span class="text-[10px] font-mono uppercase tracking-[0.28em]">Scroll</span>
-        <i data-lucide="chevron-down" class="w-4 h-4 animate-bounce text-brand-gold"></i>
+  <section id="hero-3d" class="relative w-full h-[380vh] md:h-[450vh]" aria-labelledby="terrarium-heading">
+    <div class="terrarium-stage">
+      <div class="terrarium-intro">
+        <p class="terrarium-kicker">Video <span aria-hidden="true">·</span> Photo <span aria-hidden="true">·</span> Edit</p>
+        <h2 id="terrarium-heading">A different<br> perspective.</h2>
+        <p class="terrarium-byline">Video, photography, and editing by Shahinsha Kabeer.</p>
+        <a href="#works" class="terrarium-work-link">
+          View my work <span aria-hidden="true">↗</span>
+        </a>
       </div>
+      <div class="terrarium-visual">
+        <div id="terrariumHeroContainer" class="touch-pan-y"></div>
+      </div>
+      <div class="terrarium-scroll" aria-hidden="true">Scroll <span>↓</span></div>
     </div>
   </section>
 
@@ -1727,7 +1726,7 @@
         <span>VIDEO • PHOTO • EDITING</span>
       </div>
 
-      <div class="flex items-center gap-6 text-gray-400">
+      <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-gray-400">
         <a href="#hero" class="hover:text-brand-gold transition">Top</a>
         <a href="#works" class="hover:text-brand-gold transition">Filmography</a>
         <a href="#photography" class="hover:text-brand-gold transition">Photography</a>

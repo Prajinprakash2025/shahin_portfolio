@@ -59,7 +59,7 @@
   </script>
   
   <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@latest" async onload="window.lucide?.createIcons()"></script>
   
   <style>
     /* Custom Scrollbar */
@@ -374,7 +374,7 @@
   </header>
 
   <!-- HERO SECTION -->
-  <section id="hero-3d" class="relative w-full h-[380vh] md:h-[450vh]" aria-labelledby="terrarium-heading">
+  <section id="hero-3d" aria-labelledby="terrarium-heading">
     <div class="terrarium-stage">
       <div class="terrarium-intro">
         <p class="terrarium-kicker">Video <span aria-hidden="true">·</span> Photo <span aria-hidden="true">·</span> Edit</p>
@@ -385,11 +385,14 @@
         </a>
       </div>
       <div class="terrarium-visual">
+        <img class="terrarium-poster" src="terrarium-poster.webp" alt="" width="874" height="766" fetchpriority="high" decoding="async">
         <div id="terrariumHeroContainer" class="touch-pan-y"></div>
       </div>
       <div class="terrarium-scroll" aria-hidden="true">Scroll <span>↓</span></div>
     </div>
   </section>
+
+  <script src="terrarium-hero.js" async></script>
 
   <!-- SECOND SECTION: PORTFOLIO HERO -->
   <section id="hero" class="relative pt-24 pb-20 md:pt-32 md:pb-32 overflow-hidden">
@@ -618,7 +621,7 @@
                 muted 
                 loop 
                 playsinline 
-                preload="metadata"
+                preload="none"
                 class="work-video w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               ></video>
 
@@ -691,7 +694,7 @@
                 muted 
                 loop 
                 playsinline 
-                preload="metadata"
+                preload="none"
                 class="work-video w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               ></video>
 
@@ -752,7 +755,7 @@
                 muted 
                 loop 
                 playsinline 
-                preload="metadata"
+                preload="none"
                 class="work-video w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               ></video>
 
@@ -1864,7 +1867,6 @@
   </div>
 
   <!-- APPLICATION SCRIPTS -->
-  <script src="terrarium-hero.js"></script>
   <script src="faulty-terminal.js"></script>
   <script src="app.js"></script>
 </body>

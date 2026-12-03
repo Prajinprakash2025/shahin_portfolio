@@ -175,8 +175,48 @@
   opacity: 1;
 }
 
-.terrarium-visual:has(.terrarium-scene-ready) .terrarium-poster {
+.terrarium-visual[data-scene-state="ready"] .terrarium-poster {
   opacity: 0;
+}
+
+.terrarium-load-status {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 6%;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  transform: translateX(-50%);
+  padding: 0.5rem 0.85rem;
+  border: 1px solid rgba(232, 181, 129, 0.32);
+  border-radius: 999px;
+  background: rgba(26, 17, 14, 0.86);
+  color: var(--terrarium-cream);
+  white-space: nowrap;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  pointer-events: none;
+}
+
+.terrarium-visual:not([data-scene-state="loading"]) .terrarium-load-status {
+  display: none;
+}
+
+.terrarium-loading-orbit {
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 1px solid rgba(232, 181, 129, 0.28);
+  border-top-color: var(--terrarium-amber);
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .terrarium-loading-orbit { animation: terrarium-orbit 850ms linear infinite; }
+}
+
+@keyframes terrarium-orbit {
+  to { transform: rotate(1turn); }
 }
 
 .terrarium-scroll {
@@ -284,7 +324,7 @@
     transition: opacity 660ms ease-out;
   }
 
-  .terrarium-visual:has(.terrarium-scene-ready) .terrarium-poster {
+  .terrarium-visual[data-scene-state="ready"] .terrarium-poster {
     transition-delay: 160ms;
   }
 

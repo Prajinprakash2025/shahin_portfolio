@@ -264,7 +264,7 @@
       display: none !important;
     }
   </style>
-  <link rel="stylesheet" href="terrarium-hero.css" />
+  <link rel="stylesheet" href="terrarium-hero.css?v=7" />
 </head>
 <body class="bg-brand-darker text-gray-200 font-sans selection:bg-brand-gold selection:text-black min-h-screen relative overflow-x-hidden film-grain">
 
@@ -384,15 +384,21 @@
           View my work <span aria-hidden="true">↗</span>
         </a>
       </div>
-      <div class="terrarium-visual">
-        <img class="terrarium-poster" src="terrarium-poster.webp" alt="" width="874" height="766" fetchpriority="high" decoding="async">
+      <div class="terrarium-visual" data-scene-state="loading">
+        <img class="terrarium-poster" src="terrarium-poster.webp?v=7" alt="" width="874" height="766" fetchpriority="high" decoding="async">
         <div id="terrariumHeroContainer" class="touch-pan-y"></div>
+        <p class="terrarium-load-status" role="status">
+          <span class="terrarium-loading-orbit" aria-hidden="true"></span>
+          <span>Loading 3D scene</span>
+        </p>
+        <noscript><style>.terrarium-load-status { display: none !important; }</style></noscript>
       </div>
       <div class="terrarium-scroll" aria-hidden="true">Scroll <span>↓</span></div>
     </div>
   </section>
 
-  <script src="terrarium-hero.js?v=4" async></script>
+  <script src="terrarium-hero.js?v=7" async
+    onerror="document.querySelector('.terrarium-visual').dataset.sceneState = 'fallback'"></script>
 
   <!-- SECOND SECTION: PORTFOLIO HERO -->
   <section id="hero" class="relative pt-24 pb-20 md:pt-32 md:pb-32 overflow-hidden">
